@@ -11,6 +11,9 @@ const InstalacionRoutes = require('./instalacionRoutes')
 const PrecioRoutes = require('./precioRoutes')
 const ListaPrecioRoutes = require('./listaPrecioRoutes')
 const CriterioRoutes = require('./itemCriterioRoutes')
+const ExistenciaRoutes = require('./existenciaRoutes')
+const MovInventRoutes = require('./movInventRoutes')
+const BiT461Routes = require('./biT461Routes')
 
 function routerApi(app) {
     const router = express.Router()
@@ -29,6 +32,9 @@ function routerApi(app) {
     router.use('/precio', PrecioRoutes)
     router.use('/lista', ListaPrecioRoutes)
     router.use('/criterio', CriterioRoutes)
+    router.use('/existencia', ExistenciaRoutes)
+    router.use('/movs', MovInventRoutes)
+    router.use('/t461', BiT461Routes)
 
 }
 

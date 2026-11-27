@@ -9,6 +9,7 @@ const options = {
     options: {
       encrypt: false,
       trustServerCertificate: true,
+      requestTimeout: 60000,
     },
   },
 }

@@ -2,15 +2,11 @@ const express = require("express");
 const cors = require("cors");
 const routerApi = require("./v1/routes");
 const { config } = require("./config/config");
+const iniciarInventarioJob = require("../src/jobs/inventarioJob");
 
 const { port, host } = config;
 
 const app = express();
-
-/* let corsOptions = {
-  origin: 'https://pedidos.granlangostino.net:5515',
-  optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
-} */
 
 app.use(express.json());
 app.use(cors())
@@ -18,6 +14,14 @@ app.use(cors())
 
 routerApi(app)
 
-app.listen(port, host, () => {
+app.listen(port, host, async () => {
   console.log(`Server on http://${host}:${port}`);
+
+  // Iniciar caché y programación diaria del inventario
+  try {
+    await iniciarInventarioJob();
+    console.log("Servicio de caché de inventario iniciado.");
+  } catch (error) {
+    console.error("Error iniciando servicio de inventario:", error);
+  }
 });

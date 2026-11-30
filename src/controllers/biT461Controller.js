@@ -77,9 +77,24 @@ const findGeneral = async (req, res, next) => {
   }
 };
 
+const findAllWithOutFill = async (req, res, next) => {
+  try {
+    const data = await BiT461Service.findAll();
+
+    res.status(200).json({
+      status: "OK",
+      data,
+    });
+  } catch (error) {
+    console.log(error)
+    next(error);
+  }
+};
+
 module.exports = {
   findAllRecords,
   getInventario,
   postActualizarExistencias,
-  findGeneral
+  findGeneral,
+  findAllWithOutFill
 };

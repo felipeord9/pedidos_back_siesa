@@ -7,6 +7,7 @@ router
   .get('/', BiT461Controller.getInventario)
   .get('/general', BiT461Controller.findGeneral)
   .get('/consulta', BiT461Controller.findAllRecords)
+  .get('/without/fill', BiT461Controller.findAllWithOutFill)
   .get('/actualizar/existencias', BiT461Controller.postActualizarExistencias)
 
 module.exports = router
